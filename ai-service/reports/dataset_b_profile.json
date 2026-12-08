@@ -1,0 +1,15 @@
+{
+  "reportSource": "SPECIFICATION_SUPPLIED",
+  "note": "Replaced when training/audit_dataset.py is run on Dataset B.",
+  "dataset": "structured_endometriosis_data.csv",
+  "rows": 10000,
+  "columns": ["Age", "Menstrual_Irregularity", "Chronic_Pain_Level", "Hormone_Level_Abnormality", "Infertility", "BMI", "Diagnosis"],
+  "targetColumn": "Diagnosis",
+  "targetCounts": {"0": 5921, "1": 4079},
+  "classBalance": {"0": 0.5921, "1": 0.4079},
+  "ageRange": {"min": 18, "max": 49},
+  "missingValues": null,
+  "duplicateRows": null,
+  "patientIdentifierPresent": false,
+  "patientIndependence": "UNVERIFIED"
+}
