@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+dist/
+build/
+coverage/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Private data and artefacts must never be committed
+*.csv
+*.sql.gz
+*.dump
+ai-service/data/*
+!ai-service/data/README.md
+ai-service/models/*
+!ai-service/models/README.md
+*.joblib
+*.pkl

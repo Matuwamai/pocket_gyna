@@ -1,0 +1,236 @@
+// Pocket Gyna AI - educational/research prototype. Not a medical device.
+datasource db {
+  provider = "mysql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum FlowLevel {
+  NONE
+  LIGHT
+  MEDIUM
+  HEAVY
+  UNKNOWN
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum ReviewStatus {
+  UNREVIEWED
+  IN_REVIEW
+  REVIEWED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  PENDING
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum ConsentType {
+  PRIVACY
+  RESEARCH
+}
+
+model User {
+  id           String   @id @default(uuid())
+  displayName  String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  dateOfBirth  DateTime? @db.Date
+  isActive     Boolean  @default(true)
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  consents      ConsentRecord[]
+  journalEntries JournalEntry[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  auditLogs     AuditLog[]
+  articles      Article[]
+
+  @@map("users")
+}
+
+model ConsentRecord {
+  id          String      @id @default(uuid())
+  userId      String
+  consentType ConsentType
+  version     String
+  accepted    Boolean
+  acceptedAt  DateTime    @default(now())
+  withdrawnAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, consentType])
+  @@map("consent_records")
+}
+
+model JournalEntry {
+  id             String     @id @default(uuid())
+  userId         String
+  entryDate      DateTime   @db.Date
+  cycleStartDate DateTime?  @db.Date
+  flowLevel      FlowLevel?
+  symptoms       Json
+  painSeverity   Int?
+  notes          String?    @db.Text
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, entryDate])
+  @@map("journal_entries")
+}
+
+model ArticleCategory {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String   @db.Text
+  createdAt   DateTime @default(now())
+
+  articles Article[]
+
+  @@map("article_categories")
+}
+
+model Article {
+  id               String        @id @default(uuid())
+  categoryId       String
+  authorId         String?
+  title            String
+  slug             String        @unique
+  summary          String        @db.Text
+  bodyMarkdown     String        @db.LongText
+  sourceReferences Json
+  status           ArticleStatus @default(DRAFT)
+  reviewStatus     ReviewStatus  @default(UNREVIEWED)
+  reviewedBy       String?
+  reviewedAt       DateTime?
+  publishedAt      DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  category ArticleCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  author   User?           @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([publishedAt])
+  @@index([status, publishedAt])
+  @@index([categoryId])
+  @@map("articles")
+}
+
+model Plan {
+  id              String   @id @default(uuid())
+  code            String   @unique
+  name            String
+  priceMinor      Int
+  currency        String
+  billingInterval String
+  features        Json
+  isActive        Boolean  @default(true)
+
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id                String             @id @default(uuid())
+  userId            String
+  planId            String
+  status            SubscriptionStatus @default(PENDING)
+  startAt           DateTime           @default(now())
+  endAt             DateTime?
+  provider          String
+  providerReference String?
+  isDemo            Boolean            @default(false)
+  createdAt         DateTime           @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan     Plan      @relation(fields: [planId], references: [id], onDelete: Restrict)
+  payments Payment[]
+
+  @@index([userId])
+  @@map("subscriptions")
+}
+
+model Payment {
+  id                String        @id @default(uuid())
+  userId            String
+  subscriptionId    String?
+  amountMinor       Int
+  currency          String
+  provider          String
+  providerReference String?       @unique
+  status            PaymentStatus @default(PENDING)
+  rawEventHash      String?
+  createdAt         DateTime      @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("payments")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  metadata    Json?
+  ipHash      String?
+  createdAt   DateTime @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([action])
+  @@map("audit_logs")
+}
+
+model ModelRun {
+  id             String   @id @default(uuid())
+  modelName      String
+  modelVersion   String
+  datasetName    String
+  datasetVersion String
+  metrics        Json
+  limitations    String   @db.Text
+  createdAt      DateTime @default(now())
+
+  @@map("model_runs")
+}
+
+model AppSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("app_settings")
+}
