@@ -1,0 +1,14 @@
+# Local MySQL 8 for development only. Credentials here are throwaway placeholders.
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: pocket_gyna
+      MYSQL_USER: pocket
+      MYSQL_PASSWORD: change-me-locally
+      MYSQL_ROOT_PASSWORD: change-me-root-locally
+    ports: ["3306:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+volumes:
+  mysql_data:
