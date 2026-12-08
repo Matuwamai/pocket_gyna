@@ -109,5 +109,5 @@ Provision MySQL (restricted network) · set secrets in host env · `NODE_ENV=pro
 
 ## Known notes
 - The init migration was written to match `schema.prisma` and verified by applying it to a clean MariaDB 10.11 and running the full server test-suite. Prisma's own migrate engine could not run where this was built. On your machine run `npx prisma migrate dev`; if it reports drift, regenerate on an empty DB with `npx prisma migrate dev --name init` and keep the generated SQL.
-- Layout is mobile-first (360px) but was **not visually inspected in a browser** during the build; check 360/390/tablet/desktop before the expo.
+- Layout was checked in headless Chromium at 360, 390, 768 and 1280 px across 12 pages (user and admin views): no horizontal overflow. Still do a quick check on a real phone before the expo.
 - Prepare a backup screen recording and run everything locally/offline for the demo.
