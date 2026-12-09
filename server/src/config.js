@@ -1,4 +1,8 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
+
+// Always load server/.env, whatever directory the command is run from.
+dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 
 const bool = (v, d) => (v === undefined || v === "" ? d : String(v).toLowerCase() === "true");
 const env = process.env.NODE_ENV || "development";
