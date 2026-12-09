@@ -48,6 +48,12 @@ def build_summary(profile: dict, cv: dict, evaluation: dict) -> dict:
             "cvStd": {k: row[k]["std"] for k in ("accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc")},
         })
     best = next(m for m in models if m["name"] == cv["bestBaseline"])
+    ranked = sorted(models, key=lambda m: m["rocAuc"], reverse=True)
+    gap = round(ranked[0]["rocAuc"] - ranked[1]["rocAuc"], 4)
+    spread = best["cvStd"]["roc_auc"]
+    reason = (f"Highest mean ROC-AUC ({best['rocAuc']}). The gap to {ranked[1]['name']} is {gap}, "
+              + ("smaller than the fold-to-fold spread, so these models are statistically indistinguishable. " if gap < spread else "larger than the fold-to-fold spread. ")
+              + "Discrimination is modest for all models.")
     counts = profile["targetCounts"]
     return {
         "status": "EXPERIMENTAL", "banner": BANNER, "reportSource": "TRAINING_PIPELINE",
@@ -62,7 +68,7 @@ def build_summary(profile: dict, cv: dict, evaluation: dict) -> dict:
         "ageRange": profile["ageRange"], "adultsOnly": True,
         "dataQuality": {"missingValues": profile["missingValues"], "duplicateRows": profile["duplicateRows"],
                         "note": "Patient-level independence of rows cannot be confirmed: no patient identifier."},
-        "bestBaseline": cv["bestBaseline"],
+        "bestBaseline": cv["bestBaseline"], "bestBaselineReason": reason,
         "crossValidation": {"folds": cv["cvFolds"], "accuracy": best["cvAccuracy"], "precision": best["precision"],
                             "recall": best["recall"], "f1": best["f1"], "rocAuc": best["rocAuc"]},
         "models": models,

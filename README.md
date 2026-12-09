@@ -88,7 +88,7 @@ cd ../client && npm test && npm run lint && npm run build                       
 ## AI research service
 
 Read-only: `GET /health`, `GET /research/summary`. **No** `/predict` or `/diagnose` exists (tests assert this).
-`ai-service/reports/research_summary.json` ships with the figures **supplied in the build specification** (Dataset B: 10,000 rows, 4,079 positive / 5,921 negative; Logistic Regression CV ROC-AUC 0.6553, etc.), labelled `SPECIFICATION_SUPPLIED`. **No confusion matrix or held-out metrics were supplied, so none were invented**: the AI Lab shows "not available yet" until you run the pipeline on your local copy of Dataset B:
+`ai-service/reports/research_summary.json` is the output of the reproducible pipeline run on Dataset B (10,000 rows; 4,079 positive / 5,921 negative; ages 18-49; no missing values or duplicate rows). Figures are 5-fold cross-validation means on the 80% training split, plus a single evaluation on the 20% held-out test split (2,000 rows). All three baselines reach ROC-AUC of about 0.64-0.66, and Logistic Regression and Random Forest are statistically tied, so discrimination is modest. **Experimental research only, not clinically validated.** To regenerate it, put your own copy of the CSVs in `ai-service/data/` (git-ignored) and run:
 
 ```bash
 cd ai-service && mkdir -p data    # put structured_endometriosis_data.csv in data/ (git-ignored)

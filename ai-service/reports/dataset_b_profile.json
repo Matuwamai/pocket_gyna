@@ -1,15 +1,76 @@
 {
-  "reportSource": "SPECIFICATION_SUPPLIED",
-  "note": "Replaced when training/audit_dataset.py is run on Dataset B.",
+  "reportSource": "TRAINING_PIPELINE",
   "dataset": "structured_endometriosis_data.csv",
+  "datasetFingerprint": "1631085760d8a0013e049d136243dd6cc509e49fc8860a579c60394c5d91d0eb",
   "rows": 10000,
-  "columns": ["Age", "Menstrual_Irregularity", "Chronic_Pain_Level", "Hormone_Level_Abnormality", "Infertility", "BMI", "Diagnosis"],
+  "columns": [
+    "Age",
+    "Menstrual_Irregularity",
+    "Chronic_Pain_Level",
+    "Hormone_Level_Abnormality",
+    "Infertility",
+    "BMI",
+    "Diagnosis"
+  ],
+  "dtypes": {
+    "Age": "int64",
+    "Menstrual_Irregularity": "int64",
+    "Chronic_Pain_Level": "float64",
+    "Hormone_Level_Abnormality": "int64",
+    "Infertility": "int64",
+    "BMI": "float64",
+    "Diagnosis": "int64"
+  },
   "targetColumn": "Diagnosis",
-  "targetCounts": {"0": 5921, "1": 4079},
-  "classBalance": {"0": 0.5921, "1": 0.4079},
-  "ageRange": {"min": 18, "max": 49},
-  "missingValues": null,
-  "duplicateRows": null,
+  "targetCounts": {
+    "0": 5921,
+    "1": 4079
+  },
+  "classBalance": {
+    "0": 0.5921,
+    "1": 0.4079
+  },
+  "majorityClassAccuracy": 0.5921,
+  "missingValues": {
+    "Age": 0,
+    "Menstrual_Irregularity": 0,
+    "Chronic_Pain_Level": 0,
+    "Hormone_Level_Abnormality": 0,
+    "Infertility": 0,
+    "BMI": 0,
+    "Diagnosis": 0
+  },
+  "duplicateRows": 0,
+  "ranges": {
+    "Age": {
+      "min": 18.0,
+      "max": 49.0
+    },
+    "Menstrual_Irregularity": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "Chronic_Pain_Level": {
+      "min": 0.0,
+      "max": 10.0
+    },
+    "Hormone_Level_Abnormality": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "Infertility": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "BMI": {
+      "min": 15.0,
+      "max": 37.146126619493465
+    }
+  },
+  "ageRange": {
+    "min": 18,
+    "max": 49
+  },
   "patientIdentifierPresent": false,
   "patientIndependence": "UNVERIFIED"
 }

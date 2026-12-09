@@ -1,0 +1,98 @@
+{
+  "trainedAt": "2026-12-09T09:23:48.171432+00:00",
+  "randomSeed": 42,
+  "testSize": 0.2,
+  "cvFolds": 5,
+  "datasetFingerprint": "1631085760d8a0013e049d136243dd6cc509e49fc8860a579c60394c5d91d0eb",
+  "trainRows": 8000,
+  "packageVersions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "pandas": "2.3.3",
+    "numpy": "2.5.4"
+  },
+  "bestBaseline": "Random Forest",
+  "models": [
+    {
+      "name": "Logistic Regression",
+      "accuracy": {
+        "mean": 0.6097,
+        "std": 0.0035
+      },
+      "precision": {
+        "mean": 0.5178,
+        "std": 0.0032
+      },
+      "recall": {
+        "mean": 0.6298,
+        "std": 0.0131
+      },
+      "f1": {
+        "mean": 0.5683,
+        "std": 0.0061
+      },
+      "roc_auc": {
+        "mean": 0.6549,
+        "std": 0.0084
+      },
+      "pr_auc": {
+        "mean": 0.5517,
+        "std": 0.0122
+      }
+    },
+    {
+      "name": "Decision Tree",
+      "accuracy": {
+        "mean": 0.5927,
+        "std": 0.0075
+      },
+      "precision": {
+        "mean": 0.5007,
+        "std": 0.0074
+      },
+      "recall": {
+        "mean": 0.6356,
+        "std": 0.0285
+      },
+      "f1": {
+        "mean": 0.5598,
+        "std": 0.0123
+      },
+      "roc_auc": {
+        "mean": 0.6392,
+        "std": 0.0102
+      },
+      "pr_auc": {
+        "mean": 0.517,
+        "std": 0.0095
+      }
+    },
+    {
+      "name": "Random Forest",
+      "accuracy": {
+        "mean": 0.6058,
+        "std": 0.0079
+      },
+      "precision": {
+        "mean": 0.5133,
+        "std": 0.0076
+      },
+      "recall": {
+        "mean": 0.6445,
+        "std": 0.0205
+      },
+      "f1": {
+        "mean": 0.5714,
+        "std": 0.0105
+      },
+      "roc_auc": {
+        "mean": 0.6552,
+        "std": 0.0101
+      },
+      "pr_auc": {
+        "mean": 0.5507,
+        "std": 0.0145
+      }
+    }
+  ]
+}

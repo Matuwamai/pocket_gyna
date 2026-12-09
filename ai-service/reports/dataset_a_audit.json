@@ -1,0 +1,12 @@
+{
+  "reportSource": "TRAINING_PIPELINE",
+  "dataset": "endometriosis_dataset_1000.csv",
+  "rows": 1000,
+  "columns": 15,
+  "labelCounts": {
+    "1": 26,
+    "2": 974
+  },
+  "status": "EXCLUDED",
+  "warning": "Label mapping unresolved. Audit only; not used for training and never merged with Dataset B."
+}

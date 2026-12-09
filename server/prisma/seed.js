@@ -43,12 +43,12 @@ async function main() {
     });
   }
 
-  // Model run metadata (research metrics supplied in the specification; no patient records)
+  // Model run metadata (aggregate research metrics; no patient records)
   if ((await prisma.modelRun.count()) === 0) {
     await prisma.modelRun.createMany({
       data: MODEL_RUNS.map((m) => ({
-        modelName: m.modelName, modelVersion: "spec-baseline-unverified",
-        datasetName: "structured_endometriosis_data.csv", datasetVersion: "unverified",
+        modelName: m.modelName, modelVersion: "pipeline-2026-12-09",
+        datasetName: "structured_endometriosis_data.csv", datasetVersion: "fingerprint 1631085760d8",
         metrics: m.metrics,
         limitations: "Not clinically validated. Provenance, permissions and patient-level independence unconfirmed.",
       })),

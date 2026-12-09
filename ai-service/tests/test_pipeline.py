@@ -70,7 +70,8 @@ def test_models_use_leakage_safe_pipelines():
     models = train_models.build_models()
     assert set(models) == {"Logistic Regression", "Decision Tree", "Random Forest"}
     lr = models["Logistic Regression"]
-    assert lr.named_steps["clf"].class_weight == "balanced"
+    for m in models.values():
+        assert m.named_steps["clf"].class_weight == "balanced"
     assert "prep" in lr.named_steps  # scaler lives inside the pipeline
 
 

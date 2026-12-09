@@ -43,8 +43,8 @@ def build_models() -> dict[str, Pipeline]:
     scale = ColumnTransformer([("scale", StandardScaler(), FEATURES)])
     return {
         "Logistic Regression": Pipeline([("prep", scale), ("clf", LogisticRegression(class_weight="balanced", max_iter=1000, random_state=RANDOM_SEED))]),
-        "Decision Tree": Pipeline([("clf", DecisionTreeClassifier(max_depth=4, min_samples_leaf=50, random_state=RANDOM_SEED))]),
-        "Random Forest": Pipeline([("clf", RandomForestClassifier(n_estimators=200, max_depth=6, min_samples_leaf=30, n_jobs=1, random_state=RANDOM_SEED))]),
+        "Decision Tree": Pipeline([("clf", DecisionTreeClassifier(max_depth=4, min_samples_leaf=50, class_weight="balanced", random_state=RANDOM_SEED))]),
+        "Random Forest": Pipeline([("clf", RandomForestClassifier(n_estimators=200, max_depth=6, min_samples_leaf=30, class_weight="balanced", n_jobs=1, random_state=RANDOM_SEED))]),
     }
 
 

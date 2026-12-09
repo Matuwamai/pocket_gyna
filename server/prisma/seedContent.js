@@ -137,9 +137,9 @@ Use trusted sources such as your local health facility or a qualified profession
   },
 ];
 
-// Figures below are those SUPPLIED in the project specification as observed baselines (not re-verified).
+// Cross-validation means from ai-service/training on Dataset B (2026-12-09, seed 42). Research metrics only.
 export const MODEL_RUNS = [
-  { modelName: "Logistic Regression", metrics: { accuracy: 0.6113, precision: 0.5196, recall: 0.6291, f1: 0.569, rocAuc: 0.6553 } },
-  { modelName: "Decision Tree", metrics: { accuracy: 0.5864, precision: 0.4949, recall: 0.6725, f1: 0.5697, rocAuc: 0.639 } },
-  { modelName: "Random Forest", metrics: { accuracy: 0.5966, precision: 0.5054, recall: 0.529, f1: 0.5168, rocAuc: 0.626 } },
+  { modelName: "Logistic Regression", metrics: { accuracy: 0.6097, precision: 0.5178, recall: 0.6298, f1: 0.5683, rocAuc: 0.6549 } },
+  { modelName: "Decision Tree", metrics: { accuracy: 0.5927, precision: 0.5007, recall: 0.6356, f1: 0.5598, rocAuc: 0.6392 } },
+  { modelName: "Random Forest", metrics: { accuracy: 0.6058, precision: 0.5133, recall: 0.6445, f1: 0.5714, rocAuc: 0.6552 } },
 ];

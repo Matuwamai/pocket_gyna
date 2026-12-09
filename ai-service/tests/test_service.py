@@ -15,27 +15,34 @@ def test_health():
     assert r.json() == {"status": "ok"}
 
 
-def test_summary_matches_specification_figures(monkeypatch):
+def test_committed_report_comes_from_the_pipeline_and_matches_dataset_facts(monkeypatch):
     monkeypatch.setenv("REPORTS_DIR", str(REPORTS))
     data = client.get("/research/summary").json()
     ResearchSummary.model_validate(data)
     assert data["status"] == "EXPERIMENTAL"
+    assert data["reportSource"] == "TRAINING_PIPELINE"
     assert (data["rows"], data["positiveCount"], data["negativeCount"]) == (10000, 4079, 5921)
-    assert data["bestBaseline"] == "Logistic Regression"
-    assert data["crossValidation"] == {"folds": 5, "accuracy": 0.6113, "precision": 0.5196, "recall": 0.6291, "f1": 0.569, "rocAuc": 0.6553}
-    by_name = {m["name"]: m for m in data["models"]}
-    assert by_name["Decision Tree"]["recall"] == 0.6725
-    assert by_name["Random Forest"]["rocAuc"] == 0.626
     assert data["ageRange"] == {"min": 18, "max": 49}
+    assert sum(data["dataQuality"]["missingValues"].values()) == 0
+    assert data["dataQuality"]["duplicateRows"] == 0
+    assert {m["name"] for m in data["models"]} == {"Logistic Regression", "Decision Tree", "Random Forest"}
+    assert data["bestBaseline"] in {m["name"] for m in data["models"]}
+    assert all(0.5 < m["rocAuc"] < 0.8 for m in data["models"])  # modest discrimination, nothing implausible
 
 
-def test_summary_is_honest_about_what_is_unavailable(monkeypatch):
+def test_held_out_evaluation_is_internally_consistent(monkeypatch):
     monkeypatch.setenv("REPORTS_DIR", str(REPORTS))
     data = client.get("/research/summary").json()
-    # Nothing was supplied for these, so nothing may be invented.
-    assert data["confusionMatrix"] is None
-    assert data["heldOutTest"] is None
-    assert data["reportSource"] == "SPECIFICATION_SUPPLIED"
+    cm, held = data["confusionMatrix"], data["heldOutTest"]
+    assert cm["tn"] + cm["fp"] + cm["fn"] + cm["tp"] == held["rows"] == 2000
+    assert abs(held["sensitivity"] - cm["tp"] / (cm["tp"] + cm["fn"])) < 1e-3
+    assert abs(held["specificity"] - cm["tn"] / (cm["tn"] + cm["fp"])) < 1e-3
+    assert data["model"]["randomSeed"] == 42 and len(data["model"]["datasetFingerprint"]) == 64
+
+
+def test_summary_states_its_limits(monkeypatch):
+    monkeypatch.setenv("REPORTS_DIR", str(REPORTS))
+    data = client.get("/research/summary").json()
     assert data["datasetA"]["status"] == "EXCLUDED"
     joined = " ".join(data["limitations"]).lower()
     assert "not clinically validated" in joined
